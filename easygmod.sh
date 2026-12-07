@@ -17,7 +17,7 @@ echo "Garry's Mod updated to latest version"
 cp mount.cfg ${MOUNTCFG}
 
 echo "Mounted other game content"
-Edit server config file
+# Edit server config file
 touch ${SERVERCFG}
 if [ ! -z "${HOSTNAME}" ]
 then
