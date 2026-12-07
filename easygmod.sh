@@ -116,9 +116,15 @@ echo "Server config file updated"
 echo "Server config file location: ${SERVERCFG}"
 echo "Server Starting..."
 
-exec ${GMODDIR}/srcds_run -debug \
-            -game garrysmod \
-            -maxplayers ${MAXPLAYERS} \
-            +map ${GAMEMAP} \
-            +gamemode ${GAMEMODE} \
-            +host_workshop_collection ${WORKSHOPID}
+EXTRA=""
+[ -n "${WORKSHOPID}" ] && EXTRA="$EXTRA +host_workshop_collection ${WORKSHOPID}"
+[ -n "${LOGINTOKEN}" ] && EXTRA="$EXTRA +sv_setsteamaccount ${LOGINTOKEN}"
+
+exec ${GMODDIR}/srcds_run \
+    -game garrysmod \
+    -port ${GMODPORT} \
+    -clientport ${CLIENTPORT} \
+    -maxplayers ${MAXPLAYERS} \
+    +map ${GAMEMAP} \
+    +gamemode ${GAMEMODE} \
+    ${EXTRA}
